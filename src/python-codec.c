@@ -350,6 +350,10 @@ static PyObject *py_hdr_decode(PyObject *self, PyObject *args) {
                         PyErr_SetString(PyExc_OverflowError, "Value overflows destination counter size");
                         return NULL;
                     }
+                    if ((uint64_t)value > INT64_MAX - total_count) {
+                        PyErr_SetString(PyExc_OverflowError, "Decoding error: total count overflow");
+                        return NULL;
+                    }
                     total_count += value;
                     max_nonzero_index = dst_index;
                     if (min_nonzero_index < 0) {
